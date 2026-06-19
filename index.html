@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Weather App</h1>
+      <form id="form">
+        <input id="city" aria-label="City" placeholder="Enter city" value="Kigali">
+        <button>Search</button>
+      </form>
+    </header>
+
+    <p id="message"></p>
+
+    <section class="today">
+      <div id="icon">☀</div>
+      <div>
+        <small>Current weather</small>
+        <h2 id="place">Kigali, Rwanda</h2>
+        <p id="summary">Loading...</p>
+      </div>
+      <strong id="temp">--°C</strong>
+    </section>
+
+    <section class="stats">
+      <p>Humidity <b id="humidity">--%</b></p>
+      <p>Wind <b id="wind">-- km/h</b></p>
+      <p>UV Index <b id="uv">--</b></p>
+    </section>
+
+    <section>
+      <h2>5-Day Forecast</h2>
+      <div id="forecast"></div>
+    </section>
+  </main>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
