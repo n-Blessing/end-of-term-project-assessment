@@ -25,6 +25,7 @@ const codes = {
   95: ["Thunderstorm", "⛈"],
 };
 
+// Gets latitude, longitude, city name, and country for the searched city.
 async function getCoordinates(name) {
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=en&format=json`;
   const res = await fetch(url);
@@ -33,6 +34,7 @@ async function getCoordinates(name) {
   return data.results[0];
 }
 
+// Fetches current weather and daily forecast data using city coordinates.
 async function getWeather({ latitude, longitude }) {
   const current = "temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,uv_index";
   const daily = "temperature_2m_max,temperature_2m_min,weather_code";
@@ -41,10 +43,12 @@ async function getWeather({ latitude, longitude }) {
   return res.json();
 }
 
+// Converts an Open-Meteo WMO weather code into readable text and an icon.
 function weatherText(code) {
   return codes[code] || ["Cloudy", "☁"];
 }
 
+// Updates the current weather section with place, temperature, summary, and stats.
 function showToday(place, weather) {
   const now = weather.current;
   const [text, icon] = weatherText(now.weather_code);
@@ -58,6 +62,7 @@ function showToday(place, weather) {
   $("uv").textContent = now.uv_index.toFixed(1);
 }
 
+// Builds and displays the 5-day forecast cards from daily weather data.
 function showForecast(days) {
   $("forecast").innerHTML = days.time.slice(0, 5).map((date, i) => {
     const [text, icon] = weatherText(days.weather_code[i]);
@@ -68,6 +73,7 @@ function showForecast(days) {
   }).join("");
 }
 
+// Handles the form search, loading message, API calls, rendering, and errors.
 async function search(e) {
   e?.preventDefault();
   message.textContent = "Loading...";

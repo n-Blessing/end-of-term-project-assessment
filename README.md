@@ -2,6 +2,15 @@
 
 A responsive weather app built with HTML, CSS, and JavaScript. The app lets a user search for a city, fetches location data from Open-Meteo's geocoding API, then displays current weather conditions and a 5-day forecast.
 
+## Student Details
+
+- Name: Blessing Namara
+- Student ID: ALT/SOE/BAR/026/0091
+
+## Project Description
+
+I built this Weather App as an end of term project to demonstrate my understanding of HTML structure, CSS styling, JavaScript DOM manipulation, event handling, async/await, and the Fetch API. Before I started coding, I broke the project brief into a checklist and used it to guide my work step by step. That helped me stay focused on the required layout, API flow, responsiveness, error handling, and code readability instead of just building from memory. The app uses the Open-Meteo Geocoding API to convert a city search into coordinates, then uses the Open-Meteo Forecast API to display current weather and a 5-day forecast.
+
 ## Features
 
 - Search weather by city name
@@ -23,10 +32,10 @@ A responsive weather app built with HTML, CSS, and JavaScript. The app lets a us
 
 ```text
 .
-├── index.html
-├── styles.css
-├── script.js
-└── README.md
+|-- index.html
+|-- styles.css
+|-- script.js
+`-- README.md
 ```
 
 ## How to Run
